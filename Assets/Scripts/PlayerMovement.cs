@@ -101,7 +101,9 @@ public class PlayerMovement : MonoBehaviour
 
 	private void OnJumpPressed()
     {
-        // TODO
+        if (!controller.isGrounded || IsCrouching || jumpTimer >= 0) return;
+        jumpTimer = jumpDelay;
+        JumpStarted?.Invoke();
     }
 
     private void UpdateJumpPreparation()
