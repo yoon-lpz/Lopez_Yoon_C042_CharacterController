@@ -108,7 +108,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateJumpPreparation()
     {
-        // TODO
+        if (jumpTimer < 0) return;
+        jumpTimer -= Time.deltaTime;
+        if (jumpTimer < 0) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
     }
 
     private void ApplyGravity()
