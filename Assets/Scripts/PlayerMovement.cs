@@ -120,6 +120,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCrouchPressed()
     {
-        // TODO
-    }
+		IsCrouching = !IsCrouching;
+
+		float newHeight = IsCrouching ? crouchHeight : standingHeight;
+		controller.height = newHeight;
+		controller.center = new Vector3(0, newHeight / 2f, 0);
+	}
 }
